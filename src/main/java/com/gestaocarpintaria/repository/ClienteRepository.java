@@ -1,7 +1,7 @@
 package com.gestaocarpintaria.repository;
 
 import com.gestaocarpintaria.domain.Cliente;
-import database.ConnectionFactory;
+import com.gestaocarpintaria.database.ConnectionFactory;
 
 import java.sql.*;
 import java.util.ArrayList;

@@ -2,7 +2,7 @@ package com.gestaocarpintaria.repository;
 
 import com.gestaocarpintaria.domain.Medida;
 import com.gestaocarpintaria.domain.Servico;
-import database.ConnectionFactory;
+import com.gestaocarpintaria.database.ConnectionFactory;
 
 import java.sql.*;
 import java.util.ArrayList;
