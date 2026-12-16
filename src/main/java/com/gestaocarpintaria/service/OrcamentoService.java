@@ -32,14 +32,6 @@ public class OrcamentoService {
         orcamentoRepository.removerMaterial(orcamento.buscarIndiceOrcamentoMaterial(indiceMaterial).getId());
         orcamento.removerMaterial(indiceMaterial);
         return true;
-
-    }
-
-    public boolean validarMaoDeObra(BigDecimal valorMaoDeObra){
-        if(valorMaoDeObra.compareTo(BigDecimal.ZERO) < 0){
-            return false;
-        }
-        return true;
     }
 
     public boolean validarQuantidadeMaterial(BigDecimal quantidadeMaterial){
@@ -55,6 +47,4 @@ public class OrcamentoService {
         }
         return true;
     }
-
-
 }

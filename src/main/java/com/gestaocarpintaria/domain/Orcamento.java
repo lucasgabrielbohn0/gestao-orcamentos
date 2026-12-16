@@ -26,6 +26,7 @@ public class Orcamento {
     public Orcamento(long id, Cliente cliente, String observacao, BigDecimal valorMaoDeObra, StatusOrcamento statusAtual, LocalDate dataCriacao) {
         this(cliente, observacao);
         this.id = id;
+        validarMaoDeObra(valorMaoDeObra);
         this.valorMaoDeObra = valorMaoDeObra;
         this.statusAtual = statusAtual;
         this.dataCriacao = dataCriacao;
@@ -65,6 +66,7 @@ public class Orcamento {
     }
 
     public void setValorMaoDeObra(BigDecimal valorMaoDeObra) {
+        validarMaoDeObra(valorMaoDeObra);
         this.valorMaoDeObra = valorMaoDeObra;
     }
 
@@ -118,5 +120,11 @@ public class Orcamento {
 
     public ArrayList<OrcamentoMaterial> getMateriais() {
         return materiais;
+    }
+
+    private void validarMaoDeObra(BigDecimal valorMaoDeObra) {
+        if (valorMaoDeObra == null || valorMaoDeObra.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("O valor da mão de obra é obrigatorio e não pode ser negativo");
+        }
     }
 }

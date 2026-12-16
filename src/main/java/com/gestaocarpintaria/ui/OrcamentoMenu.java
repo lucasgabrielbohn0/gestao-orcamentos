@@ -9,6 +9,7 @@ import com.gestaocarpintaria.service.ServicoService;
 
 import java.math.BigDecimal;
 import java.sql.SQLException;
+import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Scanner;
 
@@ -139,10 +140,7 @@ public class OrcamentoMenu {
                     } while (infoMaterial == 1);
 
                     System.out.println("Digite o valor da mão de obra: ");
-                    BigDecimal valorMaoDeObra = scanner.nextBigDecimal();
-                    scanner.nextLine();
-                    orcamento.setValorMaoDeObra(valorMaoDeObra);
-
+                    definirMaoDeObra(orcamento);
                     orcamentoRepository.cadastrarCompleto(orcamento);
 
                     System.out.println("Orçamento cadastrado com sucesso!");
@@ -489,9 +487,7 @@ public class OrcamentoMenu {
 
                             case 5:
                                 System.out.println("Digite o novo valor da mão de obra");
-                                BigDecimal novoValorMaoDeObra = lerValorMaoDeObra();
-
-                                orcamentoEditar.setValorMaoDeObra(novoValorMaoDeObra);
+                                definirMaoDeObra(orcamentoEditar);
                                 orcamentoRepository.atualizarValorMaoDeObra(orcamentoEditar);
 
                                 System.out.println("Valor da mão de obra atualizado com sucesso");
@@ -572,15 +568,31 @@ public class OrcamentoMenu {
         int infoMedida;
     }
 
-    private BigDecimal lerValorMaoDeObra() {
-        BigDecimal valorMaoDeObra = scanner.nextBigDecimal();
-        scanner.nextLine();
-        while (!orcamentoService.validarMaoDeObra(valorMaoDeObra)) {
-            System.out.println("O valor da mão de obra não pode ser negativo. Tente novamente");
-            valorMaoDeObra = scanner.nextBigDecimal();
-            scanner.nextLine();
+    private BigDecimal lerBigDecimal() {
+        while (true) {
+            try {
+                BigDecimal valor = scanner.nextBigDecimal();
+                scanner.nextLine();
+                return valor;
+            } catch (InputMismatchException e) {
+                scanner.nextLine();
+                System.out.println("Digite um valor numérico valido");
+            }
         }
-        return valorMaoDeObra;
+    }
+
+    private void definirMaoDeObra(Orcamento orcamento) {
+        while (true) {
+            try {
+                BigDecimal valor = lerBigDecimal();
+                orcamento.setValorMaoDeObra(valor);
+                return;
+
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+                System.out.println("tente novamente");
+            }
+        }
     }
 
     private BigDecimal lerQuantidadeMaterial() {
@@ -615,5 +627,4 @@ public class OrcamentoMenu {
         }
         return tamanhoMedida;
     }
-
 }
