@@ -1,118 +1,147 @@
-# Sistema de Gestão de Orçamentos
-
-Sistema de gestão de orçamentos para carpintaria desenvolvido em **Java** durante meus estudos de programação.
-
-O principal objetivo deste projeto é colocar em prática os conceitos que estou aprendendo e acompanhar minha evolução como desenvolvedor, construindo o sistema de forma incremental conforme novos problemas e necessidades aparecem.
+# Sistema de Gestão de Orçamentos para Carpintaria
 
 ## Sobre o projeto
 
-O sistema funciona atualmente pelo terminal e permite gerenciar clientes e orçamentos de serviços de carpintaria.
+O projeto surgiu da dificuldade de localizar medidas, materiais e valores anotados em papel. Desenvolvi o sistema para reunir essas informações em um só lugar e facilitar a consulta e a atualização dos orçamentos de cada cliente.
 
-Durante o desenvolvimento, estou utilizando o projeto para praticar conceitos como:
+A aplicação funciona pelo terminal e utiliza JDBC para armazenar os dados no PostgreSQL.
 
-* Orientação a Objetos
-* Classes e objetos
-* Construtores
-* Métodos
-* ArrayList
-* Composição de objetos
-* Organização de responsabilidades
-* Repository
-* Maven
-* Git e GitHub
+## Tecnologias utilizadas
 
-## Funcionalidades atuais
+- Java 21
+- Maven
+- JDBC
+- PostgreSQL
+- SQL
+- Git e GitHub
+- IntelliJ IDEA
 
-### Clientes
+## Funcionalidades
 
-* Cadastrar cliente
-* Listar clientes
-* Editar cliente
-* Remover cliente
+- **Clientes** — cadastrar, listar, editar e remover clientes, com validação dos dados cadastrais.
+- **Orçamentos** — criar, consultar, editar e remover orçamentos vinculados a clientes.
+- **Serviços e medidas** — adicionar e remover serviços e registrar suas medidas e unidades.
+- **Materiais** — adicionar e remover itens, informar quantidades e preços unitários.
+- **Valores** — registrar a mão de obra e calcular automaticamente o total.
+- **Acompanhamento** — registrar observações e atualizar o status para rascunho, enviado, aprovado, rejeitado ou concluído.
 
-### Orçamentos
+## Arquitetura e organização
 
-* Cadastrar orçamento
-* Vincular orçamento a um cliente
-* Adicionar serviços
-* Adicionar múltiplas medidas
-* Adicionar múltiplos materiais
-* Informar valor da mão de obra
-* Calcular o valor total do orçamento
-* Visualizar orçamentos
-* Remover orçamentos
+O projeto está organizado em camadas, buscando separar as responsabilidades de cada parte do sistema.
 
-## Estrutura atual
+- `ui` — menus e interação com o usuário.
+- `domain` — entidades do sistema e cálculos do orçamento.
+- `service` — validações e regras de negócio.
+- `repository` — consultas e alterações de dados via JDBC.
+- `database` — conexão com o PostgreSQL.
 
-O projeto está começando a ser separado por responsabilidades.
+## Banco de dados
 
-### `domain`
+O sistema utiliza PostgreSQL para armazenamento permanente dos dados.
 
-Contém as classes que representam os objetos principais do sistema, como:
+| Tabela | Responsabilidade |
+|---|---|
+| `cliente` | Dados cadastrais dos clientes |
+| `orcamento` | Informações gerais dos orçamentos |
+| `servico` | Serviços vinculados aos orçamentos |
+| `medida` | Medidas relacionadas aos serviços |
+| `material` | Informações dos materiais |
+| `orcamento_material` | Relacionamento entre orçamentos e materiais, incluindo quantidades e preços unitários |
 
-* Cliente
-* Orcamento
-* Servico
-* Material
-* Medida
-* OrcamentoMaterial
+A integração com o banco de dados utiliza recursos como:
 
-### `repository`
+- JDBC
+- PreparedStatement
+- ResultSet
+- Consultas SQL com JOIN
+- Transações com commit e rollback
+- Relacionamentos entre tabelas
 
-Responsável atualmente pelo armazenamento e acesso aos clientes e orçamentos em memória.
+## Conceitos praticados
 
-O projeto ainda não utiliza banco de dados, portanto os dados são perdidos quando o programa é encerrado.
+- Programação Orientada a Objetos (POO)
+- Princípio da Responsabilidade Única (SRP)
+- Separação de responsabilidades
+- Organização em camadas
+- Regras de negócio
+- Modelagem de bancos de dados relacionais
+- Persistência de dados com JDBC
+- Consultas SQL
+- Versionamento de código com Git
 
-## Tecnologias
+## Como executar o projeto
 
-* Java 21
-* Maven
-* IntelliJ IDEA
-* Git
-* GitHub
+### Pré-requisitos
 
-## Como executar
+- JDK 21
+- Maven
+- PostgreSQL
+- Uma IDE Java, como IntelliJ IDEA
 
-### Requisitos
+### Execução
 
-É necessário ter instalado:
+1. Clone o repositório.
+2. Abra o projeto na IDE.
+3. Aguarde o Maven carregar as dependências.
+4. Configure o banco de dados PostgreSQL.
+5. Crie as tabelas necessárias para o funcionamento do sistema.
+6. Configure a variável de ambiente `JDBC_PASSWORD` com a senha do PostgreSQL.
+7. Execute o método `main` da classe `Main`.
+8. Utilize o menu apresentado no terminal.
 
-* Java 21 ou superior
-* Uma IDE Java, como IntelliJ IDEA
+### Configuração da conexão
 
-### Executando o projeto
+A classe `ConnectionFactory` utiliza as seguintes configurações padrão:
 
-1. Clone este repositório.
-2. Abra o projeto na sua IDE.
-3. Aguarde o Maven carregar as dependências e configurações do projeto.
-4. Localize a classe `Main`.
-5. Execute o método `main`.
-6. Utilize o menu exibido no terminal.
+| Configuração | Valor |
+|---|---|
+| Banco de dados | gestao_carpintaria |
+| Host | localhost |
+| Porta | 5432 |
+| Usuário | postgres |
+| Senha | Variável de ambiente `JDBC_PASSWORD` |
 
-## Status
+A URL e o usuário também podem ser personalizados através das propriedades da JVM `jdbc.url` e `jdbc.usuario`.
 
-Este projeto está **em desenvolvimento**.
+## Evolução do projeto
 
-Ele faz parte do meu processo de aprendizagem, então a estrutura e o código serão refatorados e melhorados conforme eu avançar nos estudos.
+### Implementado
 
-A ideia não é adicionar tecnologias apenas por adicionar, mas introduzi-las quando surgir uma necessidade real dentro do projeto.
+- [x] Estrutura inicial do sistema
+- [x] Cadastro e gerenciamento de clientes
+- [x] Cadastro e gerenciamento de orçamentos
+- [x] Gerenciamento de serviços, medidas e materiais
+- [x] Cálculo automático dos orçamentos
+- [x] Implementação de regras de negócio
+- [x] Separação em camadas
+- [x] Integração com PostgreSQL
+- [x] Persistência de dados com JDBC
+- [x] Controle de transações
+- [x] Gerenciamento de status dos orçamentos
 
-## Próximos passos
+### Próximos passos
 
-Alguns dos próximos assuntos que pretendo aplicar ao projeto são:
+- [ ] Aprimorar o tratamento de exceções
+- [ ] Melhorar a validação das entradas do usuário
+- [ ] Documentar as regras de negócio
+- [ ] Documentar as funcionalidades
+- [ ] Implementar testes automatizados
+- [ ] Aprimorar a arquitetura do sistema
+- [ ] Migrar a persistência para JPA/Hibernate
+- [ ] Desenvolver uma API REST com Spring Boot
 
-* Finalizar o CRUD de orçamentos
-* Melhorar a separação de responsabilidades
-* Encapsulamento
-* Regras de negócio e camada de serviço
-* Validações e tratamento de exceções
-* Testes automatizados
-* Banco de dados
-* PostgreSQL
-* JDBC
-* Spring Boot
-* API REST
+## Status do projeto
 
-## Objetivo
+Em desenvolvimento.
 
-Mais do que simplesmente fazer o sistema funcionar, meu objetivo com este projeto é entender **por que o código funciona, como as partes se relacionam e como melhorar sua estrutura conforme o projeto cresce**.
+O projeto evolui de forma incremental conforme adquiro novos conhecimentos e identifico oportunidades de melhoria.
+
+## Objetivo de aprendizado
+
+Meu objetivo com este projeto é compreender como as diferentes partes de um sistema se relacionam, aprender a tomar decisões de implementação e desenvolver soluções para problemas reais.
+
+Busco entender o motivo de cada decisão técnica e acompanhar minha evolução através do histórico de desenvolvimento do projeto.
+
+## Autor
+
+Lucas Gabriel Bohn
