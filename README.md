@@ -25,6 +25,10 @@ A aplicação funciona pelo terminal e utiliza JDBC para armazenar os dados no P
 - **Valores** — registrar a mão de obra e calcular automaticamente o total.
 - **Acompanhamento** — registrar observações e atualizar o status para rascunho, enviado, aprovado, rejeitado ou concluído.
 
+## Documentação
+
+- [Regras de negócio](docs/regras-de-negocio.md)
+
 ## Arquitetura e organização
 
 O projeto está organizado em camadas, buscando separar as responsabilidades de cada parte do sistema.
