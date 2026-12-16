@@ -251,26 +251,25 @@ Distinguir uma proposta recém-criada das que já tiveram o andamento atualizado
 
 ---
 
-### RN011 — Validação da mão de obra na edição
+### RN011 — Validação do valor da mão de obra
 
 **Descrição**
 
-Na edição, o menu rejeita valores negativos e aceita zero. No cadastro inicial, envia o valor digitado para gravação sem verificar o sinal. Se uma mão de obra negativa for gravada, ela reduz o total.
+O valor da mão de obra deve ser maior ou igual a zero, tanto no cadastro quanto na edição de um orçamento. Valores negativos são rejeitados e o usuário deve informar um novo valor. Entradas não numéricas também são tratadas, permitindo uma nova tentativa sem interromper a execução do sistema.
 
 **Objetivo**
 
-Evitar que a alteração do custo do trabalho gere uma dedução indevida no preço da proposta.
+Garantir a integridade do valor da mão de obra e impedir que valores negativos reduzam indevidamente o valor total do orçamento.
 
 **Implementação**
 
-- Classe [OrcamentoMenu.java](../src/main/java/com/gestaocarpintaria/ui/OrcamentoMenu.java)
-- Métodos [`cadastrarOrcamento()`](../src/main/java/com/gestaocarpintaria/ui/OrcamentoMenu.java#L141-L146), [`editarOrcamento()`](../src/main/java/com/gestaocarpintaria/ui/OrcamentoMenu.java#L490-L497) e [`lerValorMaoDeObra()`](../src/main/java/com/gestaocarpintaria/ui/OrcamentoMenu.java#L575-L584)
-- Classe [OrcamentoService.java](../src/main/java/com/gestaocarpintaria/service/OrcamentoService.java)
-- Método [`validarMaoDeObra()`](../src/main/java/com/gestaocarpintaria/service/OrcamentoService.java#L37-L42)
 - Classe [Orcamento.java](../src/main/java/com/gestaocarpintaria/domain/Orcamento.java)
-- Métodos [`setValorMaoDeObra()`](../src/main/java/com/gestaocarpintaria/domain/Orcamento.java#L67-L69) e [`calculaValorTotal()`](../src/main/java/com/gestaocarpintaria/domain/Orcamento.java#L34-L41)
-- Classe [OrcamentoRepository.java](../src/main/java/com/gestaocarpintaria/repository/OrcamentoRepository.java)
-- Métodos [`cadastrarOrcamento()`](../src/main/java/com/gestaocarpintaria/repository/OrcamentoRepository.java#L68-L88) e [`atualizarValorMaoDeObra()`](../src/main/java/com/gestaocarpintaria/repository/OrcamentoRepository.java#L279-L292)
+- O método `validarMaoDeObra()` centraliza a regra de negócio na entidade e lança uma `IllegalArgumentException` quando o valor informado é inválido.
+- A validação é aplicada no construtor que recebe o valor da mão de obra e no método `setValorMaoDeObra()`.
+- Classe [OrcamentoMenu.java](../src/main/java/com/gestaocarpintaria/ui/OrcamentoMenu.java)
+- O método `lerBigDecimal()` trata entradas não numéricas por meio da `InputMismatchException`.
+- O método `definirMaoDeObra()` trata as exceções de validação e solicita um novo valor até que seja válido.
+- Os métodos `cadastrarOrcamento()` e `editarOrcamento()` utilizam `definirMaoDeObra()`.
 - SQL local — `orcamento.valor_mao_de_obra` é `numeric(10,2) DEFAULT 0.00 NOT NULL`, sem `CHECK` de sinal.
 
 ---
