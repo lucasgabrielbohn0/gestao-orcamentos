@@ -516,16 +516,13 @@ public class OrcamentoMenu {
                                         break;
 
                                     case 0:
-
                                         System.out.println("voltando...");
                                         break;
 
+
                                     default:
                                         System.out.println("opçao invalida.");
-
                                 }
-
-                                System.out.println("Novo Status atualizado com sucesso!");
                                 break;
 
                             case 0:
