@@ -341,25 +341,27 @@ Evitar que a retirada de um trabalho deixe a proposta sem nenhum serviço.
 
 ---
 
-### RN014 — Medidas exigidas apenas para o serviço inicial
+### RN014 — Obrigatoriedade de pelo menos uma medida por serviço
 
 **Descrição**
 
-O primeiro serviço exige pelo menos uma medida durante o cadastro do orçamento. Na edição, é possível gravar um novo serviço sem medidas. O método `cadastrarMedida()` não coleta dados nessa etapa. O usuário pode acrescentar as medidas depois.
+Todo serviço deve possuir pelo menos uma medida, tanto no cadastro inicial do orçamento quanto na inclusão de novos serviços durante a edição. O construtor da classe `Servico` exige uma medida válida e rejeita referências nulas. Medidas adicionais podem ser cadastradas opcionalmente.
 
 **Objetivo**
 
-Registrar as dimensões do primeiro trabalho já na elaboração da proposta.
+Garantir que todos os serviços possuam dimensões registradas, evitando orçamentos com serviços sem medidas e mantendo a consistência dos dados.
 
 **Implementação**
 
 - Classe [OrcamentoMenu.java](../src/main/java/com/gestaocarpintaria/ui/OrcamentoMenu.java)
-- Métodos [`cadastrarOrcamento()`](../src/main/java/com/gestaocarpintaria/ui/OrcamentoMenu.java#L79-L105), [`editarOrcamento()`](../src/main/java/com/gestaocarpintaria/ui/OrcamentoMenu.java#L288-L305) e [`cadastrarMedida()`](../src/main/java/com/gestaocarpintaria/ui/OrcamentoMenu.java#L571-L573)
+- Métodos `cadastrarOrcamento()`, `editarOrcamento()`, `lerMedida()` e `cadastrarMedidasAdicionais()`
 - Classe [Servico.java](../src/main/java/com/gestaocarpintaria/domain/Servico.java)
-- Construtor [`Servico(String, String)`](../src/main/java/com/gestaocarpintaria/domain/Servico.java#L11-L15)
-- Método [`adicionarMedida()`](../src/main/java/com/gestaocarpintaria/domain/Servico.java#L41-L43)
+- Construtor `Servico(String, String, Medida)`
+- Método `adicionarMedida()`
+- Classe [ServicoRepository.java](../src/main/java/com/gestaocarpintaria/repository/ServicoRepository.java)
+- Métodos `buscarPorOrcamento()` e `buscarMedidas()`
 - Classe [OrcamentoRepository.java](../src/main/java/com/gestaocarpintaria/repository/OrcamentoRepository.java)
-- Método [`cadastrarServicoCompleto()`](../src/main/java/com/gestaocarpintaria/repository/OrcamentoRepository.java#L192-L206)
+- Método `cadastrarServicoCompleto()`
 
 ---
 
