@@ -17,31 +17,45 @@ public class ServicoRepository {
             preparedStatement.setLong(1, orcamentoId);
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
                 while (resultSet.next()) {
-                    Servico servico = new Servico(resultSet.getString("nome"), resultSet.getString("descricao"));
-                    servico.setId(resultSet.getLong("id"));
+                    long servicoId = resultSet.getLong("id");
+                    List<Medida> medidas = buscarMedidas(servicoId, connection);
+                    if (medidas.isEmpty()) {
+                        throw new SQLException("Serviço sem medidas. ID: " + servicoId);
+                    }
+                    Servico servico = new Servico(
+                            resultSet.getString("nome"),
+                            resultSet.getString("descricao"),
+                            medidas.get(0)
+                    );
+                    servico.setId(servicoId);
+
+                    for (int i = 1; i < medidas.size(); i++) {
+                        servico.adicionarMedida(medidas.get(i));
+                    }
                     servicosRetornados.add(servico);
                 }
             }
         }
-        for (Servico servico : servicosRetornados) {
-            buscarMedidas(servico, connection);
-        }
         return servicosRetornados;
     }
 
-    private void buscarMedidas(Servico servico, Connection connection) throws SQLException {
+    private List<Medida> buscarMedidas(long servicoId, Connection connection) throws SQLException {
         String sql = "SELECT id, valor, descricao, unidade_medida FROM medida WHERE servico_id = ? ORDER BY id";
+        List<Medida> medidas = new ArrayList<>();
         try (PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
-            preparedStatement.setLong(1, servico.getId());
+            preparedStatement.setLong(1, servicoId);
             try (ResultSet resultSet = preparedStatement.executeQuery()) {
                 while (resultSet.next()) {
-                    Medida medida = new Medida(resultSet.getString("descricao"), resultSet.getDouble("valor"),
+                    Medida medida = new Medida(
+                            resultSet.getString("descricao"),
+                            resultSet.getDouble("valor"),
                             resultSet.getString("unidade_medida"));
                     medida.setId(resultSet.getLong("id"));
-                    servico.adicionarMedida(medida);
+                    medidas.add(medida);
                 }
             }
         }
+        return medidas;
     }
 
     public void adicionarMedida(Medida medida, Servico servico) throws SQLException {

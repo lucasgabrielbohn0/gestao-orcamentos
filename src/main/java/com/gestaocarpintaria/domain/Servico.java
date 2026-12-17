@@ -8,10 +8,14 @@ public class Servico {
     private String descricao;
     private ArrayList<Medida> medidas;
 
-    public Servico(String nome, String descricao) {
+    public Servico(String nome, String descricao, Medida medida) {
+        if (medida == null){
+            throw new IllegalArgumentException("O serviço deve possuir pelo menos uma medida");
+        }
         this.nome = nome;
         this.descricao = descricao;
         this.medidas = new ArrayList<>();
+        this.medidas.add(medida);
     }
 
     public int quantidadeMedidas() {

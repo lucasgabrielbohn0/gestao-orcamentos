@@ -71,39 +71,16 @@ public class OrcamentoMenu {
                     System.out.println("Digite a descrição do serviço");
                     String servicoDescricao = scanner.nextLine();
 
-                    Servico servico = new Servico(servicoNome, servicoDescricao);
-
-                    orcamento.adicionarServico(servico);
-
-                    System.out.println("serviço cadastrado");
 
                     System.out.println("=====MEDIDAS=====");
-                    int infoMedida;
-                    do {
-                        System.out.println("Adicione a descriçao da medida");
-                        String medidaDescricao = scanner.nextLine();
 
-                        System.out.println("Digite o tamanho da medida");
-                        double valor = lerTamanhoMedida();
+                    Medida primeiraMedida = lerMedida();
 
-                        System.out.println("Adicione a unidade de medida");
-                        String unidadeMedida = scanner.nextLine();
+                    Servico servico = new Servico(servicoNome, servicoDescricao, primeiraMedida);
 
-                        Medida medida = new Medida(medidaDescricao, valor, unidadeMedida);
+                    cadastrarMedidasAdicionais(servico);
 
-                        servico.adicionarMedida(medida);
-
-                        System.out.println("Deseja adicionar mais alguma medida?");
-                        System.out.println("1 - sim");
-                        System.out.println("2 - não");
-                        infoMedida = scanner.nextInt();
-                        scanner.nextLine();
-                        while (infoMedida < 1 || infoMedida > 2) {
-                            System.out.println("numero invalido! digite novamente: ");
-                            infoMedida = scanner.nextInt();
-                            scanner.nextLine();
-                        }
-                    } while (infoMedida == 1);
+                    orcamento.adicionarServico(servico);
 
                     System.out.println("\n=====MATERIAL=====");
                     int infoMaterial;
@@ -292,9 +269,11 @@ public class OrcamentoMenu {
                                         System.out.println("Adicione a descriçao do serviço");
                                         String servicoDescricao = scanner.nextLine();
 
-                                        Servico servico = new Servico(servicoNome, servicoDescricao);
+                                        Medida primeiraMedida = lerMedida();
 
-                                        cadastrarMedida(servico);
+                                        Servico servico = new Servico(servicoNome, servicoDescricao, primeiraMedida);
+
+                                        cadastrarMedidasAdicionais(servico);
 
                                         orcamentoRepository.cadastrarServicoCompleto(orcamentoEditar, servico);
                                         orcamentoEditar.adicionarServico(servico);
@@ -564,8 +543,40 @@ public class OrcamentoMenu {
         }
     }
 
-    private void cadastrarMedida(Servico servico) {
+    private Medida lerMedida() {
+
+        System.out.println("Adicione a descriçao da medida");
+        String medidaDescricao = scanner.nextLine();
+
+        System.out.println("Digite o tamanho da medida");
+        double tamanhoMedida = lerTamanhoMedida();
+
+        System.out.println("Adicione a unidade de medida");
+        String unidadeMedida = scanner.nextLine();
+
+        return new Medida(medidaDescricao, tamanhoMedida, unidadeMedida);
+    }
+
+    private void cadastrarMedidasAdicionais(Servico servico) {
+
         int infoMedida;
+        do {
+            System.out.println("Deseja adicionar mais alguma medida?");
+            System.out.println("1 - sim");
+            System.out.println("2 - não");
+            infoMedida = scanner.nextInt();
+            scanner.nextLine();
+            while (infoMedida < 1 || infoMedida > 2) {
+                System.out.println("numero invalido! digite novamente: ");
+                infoMedida = scanner.nextInt();
+                scanner.nextLine();
+            }
+            if (infoMedida == 1) {
+                Medida medida = lerMedida();
+                servico.adicionarMedida(medida);
+            }
+        } while (infoMedida == 1);
+
     }
 
     private BigDecimal lerBigDecimal() {
