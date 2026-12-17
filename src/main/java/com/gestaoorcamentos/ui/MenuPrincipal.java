@@ -1,5 +1,6 @@
 package com.gestaoorcamentos.ui;
 
+import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class MenuPrincipal {
@@ -30,8 +31,16 @@ public class MenuPrincipal {
         int opcaoEscolhida;
         do {
             mostrarMenu();
-            opcaoEscolhida = scanner.nextInt();
-            scanner.nextLine();
+            while (true){
+                try {
+                    opcaoEscolhida = scanner.nextInt();
+                    scanner.nextLine();
+                    break;
+                } catch (InputMismatchException e){
+                    System.out.println("Digite uma opção valida do menu. Tente novamente");
+                    scanner.nextLine();
+                }
+            }
 
             switch (opcaoEscolhida) {
 
@@ -72,7 +81,7 @@ public class MenuPrincipal {
                     break;
 
                 default:
-                    System.out.println("Opcao invalida");
+                    System.out.println("Opcao invalida. Digite novamente");
                     break;
             }
 
