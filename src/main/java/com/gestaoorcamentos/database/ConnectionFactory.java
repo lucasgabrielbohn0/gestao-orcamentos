@@ -1,4 +1,4 @@
-package com.gestaocarpintaria.database;
+package com.gestaoorcamentos.database;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

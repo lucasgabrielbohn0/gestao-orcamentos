@@ -1,8 +1,8 @@
-package com.gestaocarpintaria.service;
+package com.gestaoorcamentos.service;
 
-import com.gestaocarpintaria.domain.Cliente;
-import com.gestaocarpintaria.domain.Orcamento;
-import com.gestaocarpintaria.repository.OrcamentoRepository;
+import com.gestaoorcamentos.domain.Cliente;
+import com.gestaoorcamentos.domain.Orcamento;
+import com.gestaoorcamentos.repository.OrcamentoRepository;
 
 public class ClienteService {
     private OrcamentoRepository orcamentoRepository;

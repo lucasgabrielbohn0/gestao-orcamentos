@@ -1,4 +1,4 @@
-package com.gestaocarpintaria.domain;
+package com.gestaoorcamentos.domain;
 
 public class Medida {
     private Long id;

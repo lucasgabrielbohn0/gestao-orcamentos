@@ -1,4 +1,4 @@
-package com.gestaocarpintaria.ui;
+package com.gestaoorcamentos.ui;
 
 import java.util.Scanner;
 
