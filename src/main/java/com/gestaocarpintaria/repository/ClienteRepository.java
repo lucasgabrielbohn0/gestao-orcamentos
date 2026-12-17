@@ -1,7 +1,7 @@
-package com.gestaoorcamentos.repository;
+package com.gestaocarpintaria.repository;
 
-import com.gestaoorcamentos.domain.Cliente;
-import com.gestaoorcamentos.database.ConnectionFactory;
+import com.gestaocarpintaria.domain.Cliente;
+import com.gestaocarpintaria.database.ConnectionFactory;
 
 import java.sql.*;
 import java.util.ArrayList;

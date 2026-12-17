@@ -1,4 +1,4 @@
-package com.gestaoorcamentos.domain;
+package com.gestaocarpintaria.domain;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

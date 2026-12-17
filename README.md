@@ -2,9 +2,7 @@
 
 ## Sobre o projeto
 
-Desenvolvi o sistema para resolver um problema que encontrei ao preparar orçamentos de carpintaria. Era difícil localizar medidas, materiais e valores anotados em papel.
-
-O sistema reúne essas informações por cliente. Um prestador de serviços pode, por exemplo, registrar as medidas de um forro ou de um piso, calcular o custo dos materiais e somar a mão de obra para chegar ao valor do orçamento.
+O projeto surgiu da dificuldade de localizar medidas, materiais e valores anotados em papel. Desenvolvi o sistema para reunir essas informações em um só lugar e facilitar a consulta e a atualização dos orçamentos de cada cliente.
 
 A aplicação funciona pelo terminal e utiliza JDBC para armazenar os dados no PostgreSQL.
 
@@ -92,7 +90,7 @@ A integração com o banco de dados utiliza recursos como:
 4. Configure o banco de dados PostgreSQL.
 5. Crie as tabelas necessárias para o funcionamento do sistema.
 6. Configure a variável de ambiente `JDBC_PASSWORD` com a senha do PostgreSQL.
-7. Execute o método `main` da classe `com.gestaoorcamentos.Main`.
+7. Execute o método `main` da classe `Main`.
 8. Utilize o menu apresentado no terminal.
 
 ### Configuração da conexão
@@ -101,29 +99,13 @@ A classe `ConnectionFactory` utiliza as seguintes configurações padrão:
 
 | Configuração | Valor |
 |---|---|
-| Banco de dados | gestao_orcamentos |
+| Banco de dados | gestao_carpintaria |
 | Host | localhost |
 | Porta | 5432 |
 | Usuário | postgres |
 | Senha | Variável de ambiente `JDBC_PASSWORD` |
 
 A URL e o usuário também podem ser personalizados através das propriedades da JVM `jdbc.url` e `jdbc.usuario`.
-
-### Como usar um banco já existente
-
-Se os seus dados estão em `gestao_carpintaria`, você pode continuar usando esse banco. No IntelliJ IDEA, abra **Run → Edit Configurations**, selecione `com.gestaoorcamentos.Main` e adicione a opção abaixo em **VM options**. Se o campo estiver oculto, procure **Modify options → Add VM options**.
-
-```text
--Djdbc.url=jdbc:postgresql://localhost:5432/gestao_carpintaria
-```
-
-Se preferir adotar o novo nome, faça um backup e encerre as conexões com o banco antigo. Conecte-se ao banco `postgres` como proprietário do banco antigo e, se `gestao_orcamentos` ainda não existir, execute o comando abaixo.
-
-```sql
-ALTER DATABASE gestao_carpintaria RENAME TO gestao_orcamentos;
-```
-
-A renomeação preserva as tabelas e os dados. Depois, remova a opção `-Djdbc.url` acima para usar o novo nome padrão.
 
 ## Evolução do projeto
 

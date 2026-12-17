@@ -1,8 +1,8 @@
-package com.gestaoorcamentos.ui;
+package com.gestaocarpintaria.ui;
 
-import com.gestaoorcamentos.domain.Cliente;
-import com.gestaoorcamentos.repository.ClienteRepository;
-import com.gestaoorcamentos.service.ClienteService;
+import com.gestaocarpintaria.domain.Cliente;
+import com.gestaocarpintaria.repository.ClienteRepository;
+import com.gestaocarpintaria.service.ClienteService;
 
 import java.sql.SQLException;
 import java.util.List;

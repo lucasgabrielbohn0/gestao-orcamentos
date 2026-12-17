@@ -1,8 +1,8 @@
-package com.gestaoorcamentos.service;
+package com.gestaocarpintaria.service;
 
-import com.gestaoorcamentos.domain.Orcamento;
-import com.gestaoorcamentos.domain.Servico;
-import com.gestaoorcamentos.repository.ServicoRepository;
+import com.gestaocarpintaria.domain.Orcamento;
+import com.gestaocarpintaria.domain.Servico;
+import com.gestaocarpintaria.repository.ServicoRepository;
 import java.sql.SQLException;
 
 public class ServicoService {
