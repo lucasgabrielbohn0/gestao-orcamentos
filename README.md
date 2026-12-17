@@ -1,4 +1,4 @@
-# Sistema de Gestão de Orçamentos para Carpintaria
+# Gestão de Orçamentos para Prestadores de Serviços
 
 ## Sobre o projeto
 

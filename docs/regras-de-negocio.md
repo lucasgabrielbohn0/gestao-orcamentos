@@ -1,4 +1,4 @@
-# Regras de negócio da gestão de orçamentos para carpintaria
+# Regras de negócio da gestão de orçamentos para prestadores de serviços
 
 Este documento descreve o que acontece ao cadastrar, consultar, editar e excluir dados pelo terminal. Cada regra indica onde o sistema aplica o comportamento e, quando há diferenças, quais operações são afetadas.
 
