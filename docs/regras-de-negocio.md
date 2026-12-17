@@ -717,7 +717,9 @@ Mostrar ao prestador de serviços o valor total do orçamento, incluindo materia
 
 **Descrição**
 
-O terminal permite selecionar `RASCUNHO`, `ENVIADO`, `APROVADO`, `REJEITADO` ou `CONCLUIDO`. A consulta interpreta o nome gravado de acordo com essa mesma lista. A opção de voltar e os números fora da lista não alteram o status, embora o menu exiba uma mensagem de sucesso.
+No menu de status, as opções de `1` a `5` correspondem, na ordem, a `RASCUNHO`, `ENVIADO`, `APROVADO`, `REJEITADO` e `CONCLUIDO`. O menu exibe uma única mensagem de sucesso após salvar o status no banco de dados. Ao consultar o orçamento, o usuário vê o status gravado.
+
+A opção `0` retorna ao menu de edição. Um número inteiro fora do intervalo de `0` a `5` gera um aviso de opção inválida. Nos dois casos, o status permanece o mesmo e o menu não exibe mensagem de sucesso.
 
 **Objetivo**
 
@@ -727,11 +729,11 @@ Usar as mesmas opções de acompanhamento na consulta e na atualização das pro
 
 - Enum [StatusOrcamento.java](../src/main/java/com/gestaoorcamentos/domain/StatusOrcamento.java#L3-L9)
 - Classe [OrcamentoMenu.java](../src/main/java/com/gestaoorcamentos/ui/OrcamentoMenu.java)
-- Método [`editarOrcamento()`](../src/main/java/com/gestaoorcamentos/ui/OrcamentoMenu.java#L500-L554)
+- Método [`editarOrcamento()`](../src/main/java/com/gestaoorcamentos/ui/OrcamentoMenu.java#L475-L526)
 - Classe [Orcamento.java](../src/main/java/com/gestaoorcamentos/domain/Orcamento.java)
-- Método [`alterarStatus()`](../src/main/java/com/gestaoorcamentos/domain/Orcamento.java#L83-L85)
+- Método [`alterarStatus()`](../src/main/java/com/gestaoorcamentos/domain/Orcamento.java#L85-L87)
 - Classe [OrcamentoRepository.java](../src/main/java/com/gestaoorcamentos/repository/OrcamentoRepository.java)
-- Métodos [`findAll()`](../src/main/java/com/gestaoorcamentos/repository/OrcamentoRepository.java#L119-L126) e [`atualizarStatus()`](../src/main/java/com/gestaoorcamentos/repository/OrcamentoRepository.java#L306-L316)
+- Métodos [`findAll()`](../src/main/java/com/gestaoorcamentos/repository/OrcamentoRepository.java#L112-L127) e [`atualizarStatus()`](../src/main/java/com/gestaoorcamentos/repository/OrcamentoRepository.java#L307-L317)
 - SQL local — `orcamento.status_atual` é `varchar(20) NOT NULL`. O esquema não contém `CHECK` com os cinco nomes.
 
 ---
