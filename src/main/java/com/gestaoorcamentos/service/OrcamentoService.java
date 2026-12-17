@@ -1,8 +1,8 @@
-package com.gestaocarpintaria.service;
+package com.gestaoorcamentos.service;
 
-import com.gestaocarpintaria.domain.Orcamento;
-import com.gestaocarpintaria.repository.OrcamentoRepository;
-import com.gestaocarpintaria.repository.ServicoRepository;
+import com.gestaoorcamentos.domain.Orcamento;
+import com.gestaoorcamentos.repository.OrcamentoRepository;
+import com.gestaoorcamentos.repository.ServicoRepository;
 
 import java.math.BigDecimal;
 import java.sql.SQLException;

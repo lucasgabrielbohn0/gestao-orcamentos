@@ -1,4 +1,4 @@
-package com.gestaocarpintaria.domain;
+package com.gestaoorcamentos.domain;
 
 import java.util.ArrayList;
 

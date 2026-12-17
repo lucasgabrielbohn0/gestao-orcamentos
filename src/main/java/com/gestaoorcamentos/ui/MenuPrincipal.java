@@ -1,4 +1,4 @@
-package com.gestaocarpintaria.ui;
+package com.gestaoorcamentos.ui;
 
 import java.util.Scanner;
 
@@ -14,7 +14,7 @@ public class MenuPrincipal {
     }
 
     private void mostrarMenu() {
-        System.out.println("\n=====GESTAO DE CLIENTES=====\n");
+        System.out.println("\n===== GESTÃO DE ORÇAMENTOS PARA PRESTADORES DE SERVIÇOS =====\n");
         System.out.println("1 - Cadastrar Clientes");
         System.out.println("2 - Listar Clientes");
         System.out.println("3 - Remover Cliente ");

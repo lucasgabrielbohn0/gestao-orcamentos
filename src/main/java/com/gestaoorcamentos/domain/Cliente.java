@@ -1,6 +1,6 @@
-package com.gestaocarpintaria.domain;
+package com.gestaoorcamentos.domain;
 
-import com.gestaocarpintaria.repository.ClienteRepository;
+import com.gestaoorcamentos.repository.ClienteRepository;
 
 public class Cliente {
     private String nome;

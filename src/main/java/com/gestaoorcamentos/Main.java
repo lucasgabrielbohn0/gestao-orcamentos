@@ -1,15 +1,15 @@
-package com.gestaocarpintaria;
+package com.gestaoorcamentos;
 
-import com.gestaocarpintaria.domain.*;
-import com.gestaocarpintaria.repository.ClienteRepository;
-import com.gestaocarpintaria.repository.OrcamentoRepository;
-import com.gestaocarpintaria.repository.ServicoRepository;
-import com.gestaocarpintaria.service.ClienteService;
-import com.gestaocarpintaria.service.OrcamentoService;
-import com.gestaocarpintaria.service.ServicoService;
-import com.gestaocarpintaria.ui.ClienteMenu;
-import com.gestaocarpintaria.ui.MenuPrincipal;
-import com.gestaocarpintaria.ui.OrcamentoMenu;
+import com.gestaoorcamentos.domain.*;
+import com.gestaoorcamentos.repository.ClienteRepository;
+import com.gestaoorcamentos.repository.OrcamentoRepository;
+import com.gestaoorcamentos.repository.ServicoRepository;
+import com.gestaoorcamentos.service.ClienteService;
+import com.gestaoorcamentos.service.OrcamentoService;
+import com.gestaoorcamentos.service.ServicoService;
+import com.gestaoorcamentos.ui.ClienteMenu;
+import com.gestaoorcamentos.ui.MenuPrincipal;
+import com.gestaoorcamentos.ui.OrcamentoMenu;
 
 import java.util.Scanner;
 
